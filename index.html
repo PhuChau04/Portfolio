@@ -217,7 +217,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 const gh="https://github.com/PhuChau04/";
 const projects=[
   {k:"Cloud security",t:"AWS Security Detection Lab",r:"AWS-Security-Detection-Lab",b:["Built a simulated AWS environment with LocalStack and Docker to explore S3 and IAM misconfigurations.","Ran remote exploitation from Kali Linux and wrote a Python and Boto3 script that detects publicly exposed S3 buckets."],tags:["AWS","LocalStack","Docker","Python","Boto3","Kali Linux"],a:"var(--blue)",b2:"var(--sun)",i:0},
-  {k:"Identity and access management",t:"Active Directory Home Lab",r:"ActiveDirectoryLab",b:["Configured a Windows Server 2019 domain controller in VirtualBox to simulate an enterprise network.","Automated provisioning of 1,000+ user accounts and group policy administration with PowerShell."],tags:["Windows Server 2019","Active Directory","PowerShell","VirtualBox"],a:"#11131f",b2:"var(--soft)",i:1},
+   {k:"Security operations",t:"Home SOC in Azure",r:"Azure-Home-SOC",b:["Built a cloud SOC in Azure, forwarding Windows 10 security logs to Microsoft Sentinel.","Simulated an RDP brute-force attack with Hydra and wrote a KQL analytics rule that raises high-severity incidents."],tags:["Azure","Microsoft Sentinel","KQL","Hydra","Blue Team"],a:"#d83b01",b2:"#0f2a4a",i:4},
+   {k:"Identity and access management",t:"Active Directory Home Lab",r:"ActiveDirectoryLab",b:["Configured a Windows Server 2019 domain controller in VirtualBox to simulate an enterprise network.","Automated provisioning of 1,000+ user accounts and group policy administration with PowerShell."],tags:["Windows Server 2019","Active Directory","PowerShell","VirtualBox"],a:"#11131f",b2:"var(--soft)",i:1},
   {k:"Data analysis",t:"Intel: Data Analysis for Sustainability",r:"Intel-Project-Data-Analysis-for-Sustainability",b:["Analyzed sustainability data with SQL and Python.","Visualized the findings in Tableau to surface trends and support data-driven conclusions."],tags:["SQL","Python","Tableau"],a:"#1a8a6a",b2:"#c8f0dc",i:2},
   {k:"Data analysis",t:"GRAMMYs: Website Audience Analysis",r:"The-GRAMMYs-Project-Website-Audience-Analysis",b:["Queried and analyzed website audience data with SQL.","Built Tableau dashboards that communicate audience engagement patterns."],tags:["SQL","Tableau","Dashboards"],a:"#ff6b4a",b2:"#ffe3d9",i:3}
 ];
@@ -225,14 +226,15 @@ const icons=[
   `<path d="M120 112h80a26 26 0 0 0 0-52 36 36 0 0 0-70 8 22 22 0 0 0-10 44z" fill="#fff"/><circle cx="216" cy="120" r="22" style="fill:var(--sun)"/><path d="M206 120l7 7 13-14" stroke="#11131f" stroke-width="5" fill="none" stroke-linecap="round"/>`,
   `<rect x="130" y="40" width="60" height="30" rx="6" fill="#fff"/><rect x="80" y="100" width="50" height="26" rx="6" style="fill:var(--soft)"/><rect x="135" y="100" width="50" height="26" rx="6" style="fill:var(--soft)"/><rect x="190" y="100" width="50" height="26" rx="6" style="fill:var(--soft)"/><path d="M160 70v15M105 85h110M105 85v15M160 85v15M215 85v15" stroke="#fff" stroke-width="3" fill="none"/>`,
   `<rect x="90" y="100" width="26" height="40" rx="4" fill="#1a8a6a"/><rect x="130" y="76" width="26" height="64" rx="4" fill="#1a8a6a"/><rect x="170" y="56" width="26" height="84" rx="4" fill="#1a8a6a"/><rect x="210" y="40" width="26" height="100" rx="4" fill="#1a8a6a"/>`,
-  `<path d="M80 130 L120 100 L160 112 L200 70 L240 84" stroke="#ff6b4a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="70" r="9" fill="#ff6b4a"/>`
+  `<path d="M80 130 L120 100 L160 112 L200 70 L240 84" stroke="#ff6b4a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="70" r="9" fill="#ff6b4a"/>`,
+   `<path d="M160 34l54 18v36c0 33-23 56-54 66-31-10-54-33-54-66V52z" fill="#fff"/><path d="M160 66v32" stroke="#d83b01" stroke-width="11" stroke-linecap="round"/><circle cx="160" cy="118" r="7" fill="#d83b01"/>`
 ];
 const thumb=p=>`<svg class="thumb" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" style="fill:${p.i<2?p.a:p.b2}"/><circle cx="270" cy="20" r="80" style="fill:${p.i<2?p.b2:p.a}" opacity=".18"/>${icons[p.i]}</svg>`;
 document.getElementById('grid').innerHTML=projects.map(p=>`<article class="proj">${thumb(p)}<div class="body"><span class="kind">${p.k}</span><h3>${p.t}</h3><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div><a class="src" href="${gh+p.r}">View on GitHub →</a></div></article>`).join('');
 const skills=[
   ["Cloud security",["AWS S3","AWS IAM","AWS CLI","LocalStack","Docker"]],
   ["Identity and access management",["Active Directory","Access control","Group Policy","User provisioning"]],
-  ["Security operations",["Threat detection","Vulnerability management","Network security","Firewall configuration","Cryptography","Malware identification"]],
+  ["Security operations",["Microsoft Sentinel","KQL","Threat detection","Vulnerability management","Network security","Firewall configuration","Cryptography","Malware identification"]],
   ["Scripting and data",["Python","Boto3","PowerShell","SQL","Tableau"]],
   ["Platforms",["Kali Linux","Windows Server","Ubuntu Server","Virtualization"]]
 ];
